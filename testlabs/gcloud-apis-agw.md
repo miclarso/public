@@ -2,58 +2,76 @@
 
 ## enable required apis
 
-> Enable APIs to access full platform capabilities...
+enable apis to access full platform capabilities...
 
 ```sh
-# enable apis (agent platform bundle, part 1)
+# enable apis (agent platform bundle)
 gcloud services enable \
-  agentregistry.googleapis.com \
   agentidentity.googleapis.com \
+  agentregistry.googleapis.com \
   aiplatform.googleapis.com \
   apphub.googleapis.com \
   apptopology.googleapis.com \
+  artifactregistry.googleapis.com \
   cloudapiregistry.googleapis.com \
-  cloudtrace.googleapis.com \
   compute.googleapis.com \
-  dataform.googleapis.com \
+  discoveryengine.googleapis.com \
   iam.googleapis.com \
-  iamconnectors.googleapis.com \
   iap.googleapis.com \
-  logging.googleapis.com \
   modelarmor.googleapis.com \
-  monitoring.googleapis.com \
   networksecurity.googleapis.com \
   networkservices.googleapis.com \
-  notebooks.googleapis.com
-```
-
-```sh
-# enable apis (agent platform bundle, part 2)
-gcloud services enable \
-  observability.googleapis.com \
+  privilegedaccessmanager.googleapis.com \
+  recaptchaenterprise.googleapis.com \
   securitycenter.googleapis.com \
-  saasservicemgmt.googleapis.com \
-  storage.googleapis.com \
-  telemetry.googleapis.com \
   texttospeech.googleapis.com
 ```
+
+> [!note]
+> enabling `agentidentity.googleapis.com` also auto enables `agentidentitycredentials.googleapis.com`
+
+## feature dependent apis
 
 ```sh
 # enable apis (gemini enterprise)
 gcloud services enable \
-  discoveryengine.googleapis.com
+  cloudaicompanion.googleapis.com \
+  businessaicode.googleapis.com
 ```
 
 ```sh
-# enable apis (more services)
+# enable apis (networking)
 gcloud services enable \
-  dlp.googleapis.com
+  trafficdirector.googleapis.com \
+  dns.googleapis.com
 ```
+
+```sh
+# enable apis (security)
+gcloud services enable \
+  cloudkms.googleapis.com \
+  dlp.googleapis.com \
+  secretmanager.googleapis.com
+```
+
+```sh
+# enable apis (cloud run)
+gcloud services enable \
+  run.googleapis.com \
+  cloudbuild.googleapis.com
+```
+
+> [!note]
+> - `businessaicode.googleapis.com` for ge ai dev (coding) tools
+> - `cloudaicompanion.googleapis.com` for gcloud ge assist / antigravity tools
+> - `serviceextensions.googleapis.com` for custom extensions
+> - `trafficdirector.googleapis.com` for ambient networking
+> - `cloudkms.googleapis.com` for cmek and 3lo
 
 ## default apis
 
 ```sh
-# apis enabled by default used by agent platform
+# apis enabled by default (used by agent platform)
 gcloud services enable \
   cloudtrace.googleapis.com \
   dataform.googleapis.com \
@@ -68,20 +86,16 @@ gcloud services enable \
 
 ## changelog
 
-<tbd>
-- Business AI Code API
-- `businessaicode.googleapis.com`
-- tbd
-
-2026-08-14
-- Agent Identity auth managerAPI
+2026-08-19
+- REMOVED (cutover to `agentidentity`)
+- IAM Connectors API
 - `agentidentitycredentials.googleapis.com`
 - https://docs.cloud.google.com/iam/docs/reference/agentidentitycredentials/rest
 
-<tbd>
-- Service Extensions API
-- `serviceextensions.googleapis.com`
-- tbd
+2026-08-14
+- Agent Identity auth manager API
+- `agentidentitycredentials.googleapis.com`
+- https://docs.cloud.google.com/iam/docs/reference/agentidentitycredentials/rest
 
 2026-06-18
 - Agent Identity API

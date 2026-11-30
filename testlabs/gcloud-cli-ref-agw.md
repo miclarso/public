@@ -298,6 +298,20 @@ gcloud agent-registry endpoints list \
 ```
 
 ```sh
+# list registry regional endpoints (for display-name-here)
+gcloud agent-registry endpoints list \
+  --project=${PROJ_ID} \
+  --location=${REGION} \
+  --flatten="interfaces[]" \
+  --filter="displayName:display-name-here" \
+  --format="table(
+    displayName,
+    name.basename():label=ENDPOINT_ID,
+    interfaces.url:label=URL
+  )"
+```
+
+```sh
 # verify registry endpoint (regional) by display name
 gcloud alpha agent-registry endpoints list \
   --project=${PROJ_ID} \
@@ -953,6 +967,14 @@ fi
 
 echo ${TRUST_DOMAIN}
 ```
+
+### cel
+
+| uap policy strategy | cel condition example | re: ge data connectors |
+| :--- | :--- | :--- |
+| **1. allow any registered resource** | `destination.is_registered == true` | works automatically for "`ge-gapi-services`" and every 1p/3p data connector |
+| **2. allow any registered READ ONLY tool** | `destination.is_registered == true && destination.operation.mcp_tool.annotations.read_only_hint == true` | do not need to add once each connector is synced as an `McpServer` with `readOnlyHint` annotations |
+| **3. explicit PER RESOURCE / PER TOOL allowlist** *(least privilege)* | `destination.agent_registry.endpoint.name == "agentregistry-<GE_GAPI_UUID>" \|\| destination.agent_registry.mcp_server.name in ["agentregistry-<SPROCKETS_UUID>", "agentregistry-<DRIVE_UUID>", "agentregistry-<JIRA_UUID>"]` | add for each connector / tool because the connector longer `/v1/.../dataConnector/mcp` URL wins longest prefix match over `ge-gapi-services`... each connector resolves to its own `destination.agent_registry.mcp_server.name` and must be explicitly listed in the uap rule |
 
 ### rules
 
